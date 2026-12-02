@@ -1,0 +1,23 @@
+name: Build PSP game
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: pspdev/pspdev:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build with make
+        run: make
+
+      - name: Upload EBOOT.PBP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: EscapeDark-EBOOT
+          path: EBOOT.PBP
